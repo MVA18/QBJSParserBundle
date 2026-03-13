@@ -2,56 +2,40 @@
 
 namespace FL\QBJSParserBundle\Model\Filter;
 
+use SplObjectStorage;
+
 class FilterValueCollection
 {
-    /**
-     * @var \SplObjectStorage
-     */
-    private $filterValues;
+
+    private SplObjectStorage $filterValues;
 
     public function __construct()
     {
         $this->filterValues = new \SplObjectStorage();
     }
 
-    /**
-     * @return FilterValueCollection
-     */
-    public function clearAllFilterValues()
+    public function clearAllFilterValues(): FilterValueCollection
     {
         $this->filterValues = new \SplObjectStorage();
 
         return $this;
     }
 
-    /**
-     * @param FilterValue $filterValue
-     *
-     * @return FilterValueCollection
-     */
-    public function addFilterValue(FilterValue $filterValue)
+    public function addFilterValue(FilterValue $filterValue): FilterValueCollection
     {
         $this->filterValues->attach($filterValue);
 
         return $this;
     }
 
-    /**
-     * @param FilterValue $filterValue
-     *
-     * @return FilterValueCollection
-     */
-    public function removeFilterValue(FilterValue $filterValue)
+    public function removeFilterValue(FilterValue $filterValue): FilterValueCollection
     {
         $this->filterValues->detach($filterValue);
 
         return $this;
     }
 
-    /**
-     * @return \SplObjectStorage
-     */
-    public function getFilterValues()
+    public function getFilterValues(): SplObjectStorage
     {
         return $this->filterValues;
     }

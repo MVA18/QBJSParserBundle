@@ -14,7 +14,7 @@ class FilterOperators
     /**
      * @var string[]
      */
-    private $operators = [];
+    private array $operators = [];
 
     /**
      * @return string[]
@@ -44,8 +44,6 @@ class FilterOperators
     /**
      * @param string $operator
      *
-     * @return FilterOperators
-     *
      * @throws \InvalidArgumentException
      */
     public function addOperator(string $operator): self
@@ -61,8 +59,6 @@ class FilterOperators
     /**
      * @param string $operator
      *
-     * @return FilterOperators
-     *
      * @throws \InvalidArgumentException
      */
     public function removeOperator(string $operator): self
@@ -75,9 +71,6 @@ class FilterOperators
         return $this;
     }
 
-    /**
-     * @return FilterOperators
-     */
     public function clearOperators(): self
     {
         $this->operators = [];
